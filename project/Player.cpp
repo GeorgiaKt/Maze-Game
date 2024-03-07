@@ -1,24 +1,24 @@
 #include <ncurses.h>
 #include "Engine.h"
 #include "Entity.h"
-#include "Malfoy.h"
+#include "Player.h"
 
-Malfoy::Malfoy(int col, int lines)
+Player::Player(int col, int lines)
 {
-    playerC = 'M';
-    // initializing colors for Malfoy
+    playerC = 'P';
+    // initializing colors for Player
     init_pair(colorGreen, COLOR_GREEN, -1);
     attron(COLOR_PAIR(colorGreen));
-    // placing Malfoy on map
+    // placing Player on map
     generateLocation(playerC, col, lines);
 }
 
-Malfoy::~Malfoy() {}
+Player::~Player() {}
 
-bool Malfoy::move(int c, Entity &g, Engine *e) // returns true if the player gets to the goal/gem
+bool Player::move(int c, Entity &g, Engine *e) // returns true if the player gets to the goal/gem
 {
     int ch = c;
-    attron(COLOR_PAIR(colorGreen)); // enable color for player/Malfoy
+    attron(COLOR_PAIR(colorGreen)); // enable color for player/Player
     switch (ch)                     // checking cases for what the user gave as input
     {
     case KEY_UP:
@@ -28,7 +28,7 @@ bool Malfoy::move(int c, Entity &g, Engine *e) // returns true if the player get
             mvaddch(y, x, ' ');                                    // replace where the player was with space
             if ((mvinch(y - 1, x) & A_CHARTEXT) == g.getPlayerC()) // chechk if it got to the gem, moving up
             {
-                attroff(COLOR_PAIR(colorGreen)); // disable color for player/Malfoy
+                attroff(COLOR_PAIR(colorGreen)); // disable color for player/Player
                 return true;
             }
             y--;

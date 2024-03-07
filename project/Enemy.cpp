@@ -1,31 +1,31 @@
 #include <ncurses.h>
 #include "Entity.h"
-#include "Potter.h"
-#include "Malfoy.h"
+#include "Enemy.h"
+#include "Player.h"
 
-Potter::Potter(int col, int lines)
+Enemy::Enemy(int col, int lines)
 {
-    playerC = 'P'; // initializing player's character - attribute in Entity
-    // initializing colors for Potter
+    playerC = 'E'; // initializing player's character - attribute in Entity
+    // initializing colors for Enemy
     init_pair(colorRed, COLOR_RED, -1);
     attron(COLOR_PAIR(1));
-    // placing Potter on map
+    // placing Enemy on map
     generateLocation(playerC, col, lines);
 }
 
-Potter::~Potter() {}
+Enemy::~Enemy() {}
 
-bool Potter::move(Entity &g, Malfoy &m) // method that returns true if Potter gets to the gem
+bool Enemy::move(Entity &g, Player &m) // method that returns true if Enemy gets to the gem
 {
     attron(COLOR_PAIR(colorRed));
-    if (x < g.getCurrentX()) // if Potter is left of Malfoy, Potter moves right
+    if (x < g.getCurrentX()) // if Enemy is left of Player, Enemy moves right
     {
         if ((mvinch(y, x + 1) & A_CHARTEXT) != '*') // check if there is wall on the right
         {
             // checking current position
-            if ((mvinch(y, x) & A_CHARTEXT) == m.getPlayerC()) // check if on the same position as Potter is Malfoy
+            if ((mvinch(y, x) & A_CHARTEXT) == m.getPlayerC()) // check if on the same position as Enemy is Player
             {
-                mvaddch(y, x, m.getPlayerC()); // placing Malfoy on that position
+                mvaddch(y, x, m.getPlayerC()); // placing Player on that position
             }
             else
                 mvaddch(y, x, ' '); // placing space on that position
@@ -36,19 +36,19 @@ bool Potter::move(Entity &g, Malfoy &m) // method that returns true if Potter ge
                 attroff(COLOR_PAIR(colorRed));
                 return true;
             }
-            // changing Malfoy's position, one right
+            // changing Player's position, one right
             x++;
             mvaddch(y, x, this->playerC);
         }
     }
-    if (x < g.getCurrentX()) // if Potter is right of Malfoy, Potter moves left
+    if (x < g.getCurrentX()) // if Enemy is right of Player, Enemy moves left
     {
         if ((mvinch(y, x - 1) & A_CHARTEXT) != '*') // check if there is wall on the left
         {
             // checking current position
-            if ((mvinch(y, x) & A_CHARTEXT) == m.getPlayerC()) // check if on the same position as Potter is Malfoy
+            if ((mvinch(y, x) & A_CHARTEXT) == m.getPlayerC()) // check if on the same position as Enemy is Player
             {
-                mvaddch(y, x, m.getPlayerC()); // placing Malfoy on that position
+                mvaddch(y, x, m.getPlayerC()); // placing Player on that position
             }
             else
                 mvaddch(y, x, ' '); // placing space on that position
@@ -59,19 +59,19 @@ bool Potter::move(Entity &g, Malfoy &m) // method that returns true if Potter ge
                 attroff(COLOR_PAIR(colorRed));
                 return true;
             }
-            // changing Potter's position, one left
+            // changing Enemy's position, one left
             x--;
             mvaddch(y, x, this->playerC);
         }
     }
-    if (y > g.getCurrentY()) // if Potter is below Malfoy, Potter moves up
+    if (y > g.getCurrentY()) // if Enemy is below Player, Enemy moves up
     {
         if ((mvinch(y - 1, x) & A_CHARTEXT) != '*') // check if there is wall above
         {
             // checking current position
-            if ((mvinch(y, x) & A_CHARTEXT) == m.getPlayerC()) // check if on the same position as Potter is Malfoy
+            if ((mvinch(y, x) & A_CHARTEXT) == m.getPlayerC()) // check if on the same position as Enemy is Player
             {
-                mvaddch(y, x, m.getPlayerC()); // placing Malfoy on that position
+                mvaddch(y, x, m.getPlayerC()); // placing Player on that position
             }
             else
                 mvaddch(y, x, ' '); // placing space on that position
@@ -82,19 +82,19 @@ bool Potter::move(Entity &g, Malfoy &m) // method that returns true if Potter ge
                 attroff(COLOR_PAIR(colorRed));
                 return true;
             }
-            // changing Potter's position, one up
+            // changing Enemy's position, one up
             y--;
             mvaddch(y, x, this->playerC);
         }
     }
-    if (y < g.getCurrentY()) // if Potter is above Malfoy, Potter moves down
+    if (y < g.getCurrentY()) // if Enemy is above Player, Enemy moves down
     {
         if ((mvinch(y + 1, x) & A_CHARTEXT) != '*') // check if there is wall below
         {
             // checking current position
-            if ((mvinch(y, x) & A_CHARTEXT) == m.getPlayerC()) // check if on the same position as Potter is Malfoy
+            if ((mvinch(y, x) & A_CHARTEXT) == m.getPlayerC()) // check if on the same position as Enemy is Player
             {
-                mvaddch(y, x, m.getPlayerC()); // placing Malfoy on that position
+                mvaddch(y, x, m.getPlayerC()); // placing Player on that position
             }
             else
                 mvaddch(y, x, ' '); // placing space on that position
@@ -105,7 +105,7 @@ bool Potter::move(Entity &g, Malfoy &m) // method that returns true if Potter ge
                 attroff(COLOR_PAIR(colorRed));
                 return true;
             }
-            // changing Potter's position, one down
+            // changing Enemy's position, one down
             y++;
             mvaddch(y, x, this->playerC);
         }

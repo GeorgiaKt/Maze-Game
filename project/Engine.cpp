@@ -5,8 +5,8 @@
 #include <vector>
 #include "Engine.h"
 #include "Entity.h"
-#include "Potter.h"
-#include "Malfoy.h"
+#include "Enemy.h"
+#include "Player.h"
 
 using namespace std;
 
@@ -43,7 +43,7 @@ void Engine::homeScreen()
     int row, col;
     string playMsg = "PLAY";
     string continueMsg = "Press anything to continue or Esc to exit...";
-    string msg = "KATARA GEORGIA - A.M.:19390081";
+    string msg = "KATARA GEORGIA";
     getmaxyx(stdscr, row, col);
     // placing messages on the screen
     mvprintw(row / 2, (col - playMsg.length()) / 2, playMsg.c_str());
@@ -186,8 +186,8 @@ void Engine::run()
     printMap();
 
     // creating entities
-    Potter enemy(mapColumns, mapLines);
-    Malfoy player(mapColumns, mapLines);
+    Enemy enemy(mapColumns, mapLines);
+    Player player(mapColumns, mapLines);
     Entity gem('G', mapColumns, mapLines);
 
     bool movP = false; // initializing local variable
