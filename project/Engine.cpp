@@ -46,9 +46,9 @@ void Engine::homeScreen()
     string msg = "KATARA GEORGIA";
     getmaxyx(stdscr, row, col);
     // placing messages on the screen
-    mvprintw(row / 2, (col - playMsg.length()) / 2, playMsg.c_str());
-    mvprintw(row - 8, (col - continueMsg.length()) / 2, continueMsg.c_str());
-    mvprintw(row - 1, 0, msg.c_str());
+    mvprintw(row / 2, (col - playMsg.length()) / 2, "%s", playMsg.c_str());
+    mvprintw(row - 8, (col - continueMsg.length()) / 2, "%s", continueMsg.c_str());
+    mvprintw(row - 1, 0, "%s", msg.c_str());
     refresh();
     // getting user input
     int ch = getch();
@@ -68,8 +68,8 @@ void Engine::exitScreen()
     string continueMsg = "Press anything to exit or Esc to go to Home Screen...";
     getmaxyx(stdscr, row, col);
     // placing messages on the screen
-    mvprintw(row / 2, (col - exitMsg.length()) / 2, exitMsg.c_str());
-    mvprintw(row - 5, (col - continueMsg.length()) / 2, continueMsg.c_str());
+    mvprintw(row / 2, (col - exitMsg.length()) / 2, "%s", exitMsg.c_str());
+    mvprintw(row - 5, (col - continueMsg.length()) / 2, "%s", continueMsg.c_str());
     refresh();
     // getting user input
     int ch = getch();
@@ -94,8 +94,8 @@ void Engine::resScreen(int code) // based on the code, the user gets the results
         string continueMsg = "Press anything to go to Home Screen or Esc to exit...";
         getmaxyx(stdscr, row, col);
         // placing messages on the screen
-        mvprintw(row / 2, (col - winMsg.length()) / 2, winMsg.c_str());
-        mvprintw(row - 5, (col - continueMsg.length()) / 2, continueMsg.c_str());
+        mvprintw(row / 2, (col - winMsg.length()) / 2, "%s", winMsg.c_str());
+        mvprintw(row - 5, (col - continueMsg.length()) / 2, "%s", continueMsg.c_str());
         refresh();
         // getting user input
         char ch = getch();
@@ -117,8 +117,8 @@ void Engine::resScreen(int code) // based on the code, the user gets the results
         string continueMsg = "Press anything to go to Home Screen or Esc to exit...";
         getmaxyx(stdscr, row, col);
         // placing messages on the screen
-        mvprintw(row / 2, (col - lostMsg.length()) / 2, lostMsg.c_str());
-        mvprintw(row - 5, (col - continueMsg.length()) / 2, continueMsg.c_str());
+        mvprintw(row / 2, (col - lostMsg.length()) / 2, "%s", lostMsg.c_str());
+        mvprintw(row - 5, (col - continueMsg.length()) / 2, "%s", continueMsg.c_str());
         refresh();
         // getting user input
         char ch = getch();

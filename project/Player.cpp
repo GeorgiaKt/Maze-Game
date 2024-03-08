@@ -86,7 +86,7 @@ bool Player::move(int c, Entity &g, Engine *e) // returns true if the player get
         break;
 
     case 32:              // in case the user presses space - does nothing
-        hasMoved = false; // using space means the player doe not move
+        hasMoved = false; // using space means the player does not move
         break;
 
     case 27: // in case the user presses Esc - exits the program
