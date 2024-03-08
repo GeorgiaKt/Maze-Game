@@ -1,2 +1,2 @@
-# Simplified Pacman Game
- A simplified pacman-like game made in C++ using Ncurses library
+# Maze Game
+ A maze-based game made in C++ using Ncurses library
