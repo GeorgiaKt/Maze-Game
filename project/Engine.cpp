@@ -40,49 +40,109 @@ void Engine::initColors() // method that initializes the colors in ncurses
 
 void Engine::homeScreen()
 {
+    string menuChoices [3] = {"PLAY", "ABOUT", "EXIT"}; 
+    int choice;
+    int highlight = 0;
     int row, col;
-    string playMsg = "PLAY";
-    string continueMsg = "Press anything to continue or Esc to exit...";
-    string msg = "KATARA GEORGIA";
     getmaxyx(stdscr, row, col);
-    // placing messages on the screen
-    mvprintw(row / 2, (col - playMsg.length()) / 2, "%s", playMsg.c_str());
-    mvprintw(row - 8, (col - continueMsg.length()) / 2, "%s", continueMsg.c_str());
-    mvprintw(row - 1, 0, "%s", msg.c_str());
-    refresh();
-    // getting user input
-    int ch = getch();
-    if (ch != 27) // if the user presses anything other than Esc, continues to the game - 27 = ASCII code for Esc
-        clear();
-    else // if the user presses Esc redirects him to the exitScreen and asks if he wants to exit
+
+    while(1)
+    {
+        for(int i=0; i<3; i++)
+        {
+            if(i == highlight)
+                attron(A_REVERSE);
+            mvprintw((row / 2) + i, (col - menuChoices[i].length()) / 2, "%s", menuChoices[i].c_str());
+            attroff(A_REVERSE);
+        }
+
+        int choice = getch();
+        switch(choice)
+        {
+            case KEY_UP:
+                highlight --;
+                if (highlight == -1)
+                    highlight = 2;
+                break;
+            case KEY_DOWN:
+                highlight ++;
+                if (highlight == 3)
+                    highlight = 0;
+                break;
+            default:
+                break;
+        }
+        if(choice == 10)
+            break;   
+    }
+
+    if (menuChoices[highlight] == menuChoices[0]) //play
     {
         clear();
-        exitScreen(); // if user chooses exit, go to the exitScreen
     }
+    else if( menuChoices[highlight] == menuChoices[1]) //about
+    {
+        // about screen
+    }
+    else
+    {
+        clear();
+        exitScreen();
+    }
+    refresh();
 }
 
 void Engine::exitScreen()
 {
-    int row, col;
+    string exitChoices [2] = {"YES", "NO"}; 
     string exitMsg = "Would you like to exit?";
-    string continueMsg = "Press anything to exit or Esc to go to Home Screen...";
+    int choice;
+    int highlight = 0;
+    int row, col;
     getmaxyx(stdscr, row, col);
-    // placing messages on the screen
-    mvprintw(row / 2, (col - exitMsg.length()) / 2, "%s", exitMsg.c_str());
-    mvprintw(row - 5, (col - continueMsg.length()) / 2, "%s", continueMsg.c_str());
-    refresh();
-    // getting user input
-    int ch = getch();
-    if (ch != 27) // if the user presses anything other than Esc, continues to the game
+    mvprintw((row / 2) - 1, (col - exitMsg.length()) / 2, "%s", exitMsg.c_str());
+
+    while(1)
+    {
+        for(int i=0; i<2; i++)
+        {
+            if(i == highlight)
+                attron(A_REVERSE);
+            mvprintw((row / 2) + i, (col - exitChoices[i].length()) / 2, "%s", exitChoices[i].c_str());
+            attroff(A_REVERSE);
+        }
+
+        int choice = getch();
+        switch(choice)
+        {
+            case KEY_UP:
+                highlight --;
+                if (highlight == -1)
+                    highlight = 1;
+                break;
+            case KEY_DOWN:
+                highlight ++;
+                if (highlight == 2)
+                    highlight = 0;
+                break;
+            default:
+                break;
+        }
+        if(choice == 10)
+            break;   
+    }
+
+    if (exitChoices[highlight] == exitChoices[0]) //yes
     {
         endwin();
         exit(0);
     }
-    else // if the user presses Esc redirects him to the homeScreen
+    else //no
     {
         clear();
-        run(); // run again the game if user chooses to cancel exiting - redirecting user to homeScreen
+        run();
     }
+    refresh();
 }
 
 void Engine::resScreen(int code) // based on the code, the user gets the results of the game - if he won or lost
