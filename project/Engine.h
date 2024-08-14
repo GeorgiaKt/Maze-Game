@@ -20,6 +20,7 @@ private:
     void initColors(); // method that initiaalizes the colors in ncurses
 
     void homeScreen();
+    void aboutScreen();
     void exitScreen();
     void resScreen(int);
 

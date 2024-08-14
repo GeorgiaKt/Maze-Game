@@ -82,14 +82,41 @@ void Engine::homeScreen()
     }
     else if (menuChoices[highlight] == menuChoices[1]) // about
     {
-        // about screen
+        clear();
+        aboutScreen();
+    }
+    else // exit
+    {
+        clear();
+        exitScreen();
+    }
+    refresh();
+}
+
+void Engine::aboutScreen()
+{
+    int row, col;
+    getmaxyx(stdscr, row, col);
+    string aboutInfo = "Developed by: GeorgiaKt";
+    string versionInfo = "Version: 2.0";
+    string continueMsg = "Press anything to go to Home Screen or Esc to exit...";
+    mvprintw(row / 2, (col - aboutInfo.length()) / 2, "%s", aboutInfo.c_str());
+    mvprintw((row / 2) + 1, (col - versionInfo.length()) / 2, "%s", versionInfo.c_str());
+    mvprintw(row - 5, (col - continueMsg.length()) / 2, "%s", continueMsg.c_str());
+
+    refresh();
+    // getting user input
+    char ch = getch();
+    if (ch != 27) // if the user presses anything other than Esc, continues to the game
+    {
+        clear();
+        run(); // runs the game from the beginning - redirecting user to homeScreen
     }
     else
     {
         clear();
         exitScreen();
     }
-    refresh();
 }
 
 void Engine::exitScreen()
@@ -219,8 +246,6 @@ void Engine::initMap()
 
 void Engine::printMap() // method that prints the map that is stored in vector map
 {
-    // for (int i = 0; i < map.size(); i++) // printing the map on the screen
-    //     printw("%s\n", map[i].c_str());
     for (int i = 0; i < mapLines; i++)
     {
         for (int j = 0; j < mapColumns; j++)
