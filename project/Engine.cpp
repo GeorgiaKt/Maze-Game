@@ -40,47 +40,47 @@ void Engine::initColors() // method that initializes the colors in ncurses
 
 void Engine::homeScreen()
 {
-    string menuChoices [3] = {"PLAY", "ABOUT", "EXIT"}; 
+    string menuChoices[3] = {"PLAY", "ABOUT", "EXIT"};
     int choice;
     int highlight = 0;
     int row, col;
     getmaxyx(stdscr, row, col);
 
-    while(1)
+    while (1)
     {
-        for(int i=0; i<3; i++)
+        for (int i = 0; i < 3; i++)
         {
-            if(i == highlight)
+            if (i == highlight)
                 attron(A_REVERSE);
             mvprintw((row / 2) + i, (col - menuChoices[i].length()) / 2, "%s", menuChoices[i].c_str());
             attroff(A_REVERSE);
         }
 
         int choice = getch();
-        switch(choice)
+        switch (choice)
         {
-            case KEY_UP:
-                highlight --;
-                if (highlight == -1)
-                    highlight = 2;
-                break;
-            case KEY_DOWN:
-                highlight ++;
-                if (highlight == 3)
-                    highlight = 0;
-                break;
-            default:
-                break;
+        case KEY_UP:
+            highlight--;
+            if (highlight == -1)
+                highlight = 2;
+            break;
+        case KEY_DOWN:
+            highlight++;
+            if (highlight == 3)
+                highlight = 0;
+            break;
+        default:
+            break;
         }
-        if(choice == 10)
-            break;   
+        if (choice == 10)
+            break;
     }
 
-    if (menuChoices[highlight] == menuChoices[0]) //play
+    if (menuChoices[highlight] == menuChoices[0]) // play
     {
         clear();
     }
-    else if( menuChoices[highlight] == menuChoices[1]) //about
+    else if (menuChoices[highlight] == menuChoices[1]) // about
     {
         // about screen
     }
@@ -94,7 +94,7 @@ void Engine::homeScreen()
 
 void Engine::exitScreen()
 {
-    string exitChoices [2] = {"YES", "NO"}; 
+    string exitChoices[2] = {"YES", "NO"};
     string exitMsg = "Would you like to exit?";
     int choice;
     int highlight = 0;
@@ -102,42 +102,42 @@ void Engine::exitScreen()
     getmaxyx(stdscr, row, col);
     mvprintw((row / 2) - 1, (col - exitMsg.length()) / 2, "%s", exitMsg.c_str());
 
-    while(1)
+    while (1)
     {
-        for(int i=0; i<2; i++)
+        for (int i = 0; i < 2; i++)
         {
-            if(i == highlight)
+            if (i == highlight)
                 attron(A_REVERSE);
             mvprintw((row / 2) + i, (col - exitChoices[i].length()) / 2, "%s", exitChoices[i].c_str());
             attroff(A_REVERSE);
         }
 
         int choice = getch();
-        switch(choice)
+        switch (choice)
         {
-            case KEY_UP:
-                highlight --;
-                if (highlight == -1)
-                    highlight = 1;
-                break;
-            case KEY_DOWN:
-                highlight ++;
-                if (highlight == 2)
-                    highlight = 0;
-                break;
-            default:
-                break;
+        case KEY_UP:
+            highlight--;
+            if (highlight == -1)
+                highlight = 1;
+            break;
+        case KEY_DOWN:
+            highlight++;
+            if (highlight == 2)
+                highlight = 0;
+            break;
+        default:
+            break;
         }
-        if(choice == 10)
-            break;   
+        if (choice == 10)
+            break;
     }
 
-    if (exitChoices[highlight] == exitChoices[0]) //yes
+    if (exitChoices[highlight] == exitChoices[0]) // yes
     {
         endwin();
         exit(0);
     }
-    else //no
+    else // no
     {
         clear();
         run();
@@ -147,51 +147,34 @@ void Engine::exitScreen()
 
 void Engine::resScreen(int code) // based on the code, the user gets the results of the game - if he won or lost
 {
+    int row, col;
+    string msg;
     if (code == 1)
     {
-        int row, col;
-        string winMsg = "YOU WON !";
-        string continueMsg = "Press anything to go to Home Screen or Esc to exit...";
-        getmaxyx(stdscr, row, col);
-        // placing messages on the screen
-        mvprintw(row / 2, (col - winMsg.length()) / 2, "%s", winMsg.c_str());
-        mvprintw(row - 5, (col - continueMsg.length()) / 2, "%s", continueMsg.c_str());
-        refresh();
-        // getting user input
-        char ch = getch();
-        if (ch != 27) // if the user presses anything other than Esc, continues to the game
-        {
-            clear();
-            run(); // runs the game from the beginning - redirecting user to homeScreen
-        }
-        else
-        {
-            clear();
-            exitScreen();
-        }
+        msg = "YOU WON !";
     }
     else if (code == 0)
     {
-        int row, col;
-        string lostMsg = "YOU LOST...";
-        string continueMsg = "Press anything to go to Home Screen or Esc to exit...";
-        getmaxyx(stdscr, row, col);
-        // placing messages on the screen
-        mvprintw(row / 2, (col - lostMsg.length()) / 2, "%s", lostMsg.c_str());
-        mvprintw(row - 5, (col - continueMsg.length()) / 2, "%s", continueMsg.c_str());
-        refresh();
-        // getting user input
-        char ch = getch();
-        if (ch != 27) // if the user presses anything other than Esc, continues to the game
-        {
-            clear();
-            run(); // runs the game from the beginning - redirecting user to homeScreen
-        }
-        else
-        {
-            clear();
-            exitScreen();
-        }
+        msg = "YOU LOST...";
+    }
+
+    string continueMsg = "Press anything to go to Home Screen or Esc to exit...";
+    getmaxyx(stdscr, row, col);
+    // placing messages on the screen
+    mvprintw(row / 2, (col - msg.length()) / 2, "%s", msg.c_str());
+    mvprintw(row - 5, (col - continueMsg.length()) / 2, "%s", continueMsg.c_str());
+    refresh();
+    // getting user input
+    char ch = getch();
+    if (ch != 27) // if the user presses anything other than Esc, continues to the game
+    {
+        clear();
+        run(); // runs the game from the beginning - redirecting user to homeScreen
+    }
+    else
+    {
+        clear();
+        exitScreen();
     }
 }
 
@@ -238,12 +221,12 @@ void Engine::printMap() // method that prints the map that is stored in vector m
 {
     // for (int i = 0; i < map.size(); i++) // printing the map on the screen
     //     printw("%s\n", map[i].c_str());
-    for (int i=0; i < mapLines; i++)
+    for (int i = 0; i < mapLines; i++)
     {
-        for (int j=0; j < mapColumns; j++)
+        for (int j = 0; j < mapColumns; j++)
         {
             // change character printed for the maze walls
-            if(map[i][j] == '*')
+            if (map[i][j] == '*')
                 mvaddch(i, j, ACS_CKBOARD);
             else if (map[i][j] == ' ')
                 mvaddch(i, j, ' ');
