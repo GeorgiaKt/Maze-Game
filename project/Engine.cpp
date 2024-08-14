@@ -236,8 +236,19 @@ void Engine::initMap()
 
 void Engine::printMap() // method that prints the map that is stored in vector map
 {
-    for (int i = 0; i < map.size(); i++) // printing the map on the screen
-        printw("%s\n", map[i].c_str());
+    // for (int i = 0; i < map.size(); i++) // printing the map on the screen
+    //     printw("%s\n", map[i].c_str());
+    for (int i=0; i < mapLines; i++)
+    {
+        for (int j=0; j < mapColumns; j++)
+        {
+            // change character printed for the maze walls
+            if(map[i][j] == '*')
+                mvaddch(i, j, ACS_CKBOARD);
+            else if (map[i][j] == ' ')
+                mvaddch(i, j, ' ');
+        }
+    }
 }
 
 void Engine::run()

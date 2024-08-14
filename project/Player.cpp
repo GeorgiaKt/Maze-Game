@@ -22,7 +22,9 @@ bool Player::move(int c, Entity &g, Engine *e) // returns true if the player get
     switch (ch)                     // checking cases for what the user gave as input
     {
     case KEY_UP:
-        if ((mvinch(y - 1, x) & A_CHARTEXT) != '*') // check if there is any wall moving up
+    {
+        chtype ch = mvinch(y - 1, x) & A_CHARTEXT;
+        if (ch != (ACS_CKBOARD & A_CHARTEXT)) // check if there is any wall moving up
         {
             moves++;                                               // since the movement is valid, the counter is increased
             mvaddch(y, x, ' ');                                    // replace where the player was with space
@@ -36,9 +38,13 @@ bool Player::move(int c, Entity &g, Engine *e) // returns true if the player get
             hasMoved = true;              // since the movement is valid, the flag changes to true
         }
         break;
+    }
 
     case KEY_DOWN:
-        if ((mvinch(y + 1, x) & A_CHARTEXT) != '*')
+    {
+        chtype ch = mvinch(y + 1, x) & A_CHARTEXT;
+        if (ch != (ACS_CKBOARD & A_CHARTEXT))
+        // if ((mvinch(y + 1, x) & A_CHARTEXT) != '*')
         {
             moves++;
             mvaddch(y, x, ' ');
@@ -52,9 +58,12 @@ bool Player::move(int c, Entity &g, Engine *e) // returns true if the player get
             hasMoved = true;
         }
         break;
+    }
 
     case KEY_LEFT:
-        if ((mvinch(y, x - 1) & A_CHARTEXT) != '*')
+    {
+        chtype ch = mvinch(y, x - 1) & A_CHARTEXT;
+        if (ch != (ACS_CKBOARD & A_CHARTEXT))
         {
             moves++;
             mvaddch(y, x, ' ');
@@ -68,9 +77,12 @@ bool Player::move(int c, Entity &g, Engine *e) // returns true if the player get
             hasMoved = true;
         }
         break;
+    }
 
     case KEY_RIGHT:
-        if ((mvinch(y, x + 1) & A_CHARTEXT) != '*')
+    {
+        chtype ch = mvinch(y, x + 1) & A_CHARTEXT;
+        if (ch != (ACS_CKBOARD & A_CHARTEXT))
         {
             moves++;
             mvaddch(y, x, ' ');
@@ -84,6 +96,7 @@ bool Player::move(int c, Entity &g, Engine *e) // returns true if the player get
             hasMoved = true;
         }
         break;
+    }
 
     case 32:              // in case the user presses space - does nothing
         hasMoved = false; // using space means the player does not move
