@@ -272,50 +272,47 @@ void Engine::run()
     bool movP = false; // initializing local variable
     bool movE = false; // initializing local variable
 
-    int ch = getch(); // getting user input
-    if (ch != 27)     // if the user gives as input anything else other than Esc then moves the player through calling the method for player's movement
+    while (1)
     {
-
-        movP = player.move(ch, gem, this); // the player starts moving, move() returns true when the player reachs the goal/gem
-        movE = enemy.move(gem, player);    // enemy also starts moving
-
-        while (!movP && !movE) // movP==false
+        int ch = getch(); // getting user input
+        if (ch != 27)     // if the user gives as input anything else other than Esc then moves the player through calling the method for player's movement
         {
-            int ch = getch();
-            if (ch != 27)
+            movP = player.move(ch, gem, this); // the player starts moving, move() returns true when the player reachs the goal/gem
+            movE = enemy.move(gem, player);
+        }
+        else
+        {
+            attroff(COLOR_PAIR(3)); // setting off color of Gem's
+            clear();
+            exitScreen();
+            endwin();
+            exit(0);
+        }
+        refresh();
+
+        if (movP) // if mov is true then player reached the gem, he might be the winner
+        {
+            if ((rand() % 100) <= 15) // if random number is <= 15 then wins, else gem & player are repositioned on the map
             {
-                movP = player.move(ch, gem, this); // the player starts moving, move() returns true when the player reachs the goal/gem
-                movE = enemy.move(gem, player);
+                clear();
+                resScreen(1); // code 1 for winning
             }
             else
             {
-                attroff(COLOR_PAIR(3)); // setting off color of Gem's
-                clear();
-                exitScreen();
-                endwin();
-                exit(0);
+                // repositioning gem and player
+                attron(COLOR_PAIR(3));
+                mvaddch(gem.getCurrentY(), gem.getCurrentX(), ' ');
+                gem.generateLocation('G', mapColumns, mapLines);
+                attron(COLOR_PAIR(-2));
+                player.generateLocation('P', mapColumns, mapLines);
             }
-            refresh();
-        }
-
-        if (movP) // if mov is true then player reached the gem, he is the winner
-        {
-            clear();
-            resScreen(1); // code 1 for winning
         }
         if (movE)
         {
             clear();
             resScreen(0); // code 0 for losing
         }
-    }
-    else // in case the map has been loaded on screen and user chooses to exit - redirects him on exitScreen
-    {
-        attroff(COLOR_PAIR(3)); // setting off color of Gem's
-        clear();
-        exitScreen();
-        endwin();
-        exit(0);
+        refresh();
     }
 }
 
