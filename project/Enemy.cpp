@@ -20,7 +20,7 @@ bool Enemy::move(Entity &g, Player &m) // method that returns true if Enemy gets
     attron(COLOR_PAIR(colorRed));
     if (x < g.getCurrentX()) // if Enemy is left of Player, Enemy moves right
     {
-        if ((mvinch(y, x + 1) & A_CHARTEXT) != '*') // check if there is wall on the right
+        if ((mvinch(y, x + 1) & A_CHARTEXT) != (ACS_CKBOARD & A_CHARTEXT)) // check if there is wall on the right
         {
             // checking current position
             if ((mvinch(y, x) & A_CHARTEXT) == m.getPlayerC()) // check if on the same position as Enemy is Player
@@ -43,7 +43,7 @@ bool Enemy::move(Entity &g, Player &m) // method that returns true if Enemy gets
     }
     if (x < g.getCurrentX()) // if Enemy is right of Player, Enemy moves left
     {
-        if ((mvinch(y, x - 1) & A_CHARTEXT) != '*') // check if there is wall on the left
+        if ((mvinch(y, x - 1) & A_CHARTEXT) != (ACS_CKBOARD & A_CHARTEXT)) // check if there is wall on the left
         {
             // checking current position
             if ((mvinch(y, x) & A_CHARTEXT) == m.getPlayerC()) // check if on the same position as Enemy is Player
@@ -66,7 +66,7 @@ bool Enemy::move(Entity &g, Player &m) // method that returns true if Enemy gets
     }
     if (y > g.getCurrentY()) // if Enemy is below Player, Enemy moves up
     {
-        if ((mvinch(y - 1, x) & A_CHARTEXT) != '*') // check if there is wall above
+        if ((mvinch(y - 1, x) & A_CHARTEXT) != (ACS_CKBOARD & A_CHARTEXT)) // check if there is wall above
         {
             // checking current position
             if ((mvinch(y, x) & A_CHARTEXT) == m.getPlayerC()) // check if on the same position as Enemy is Player
@@ -89,7 +89,7 @@ bool Enemy::move(Entity &g, Player &m) // method that returns true if Enemy gets
     }
     if (y < g.getCurrentY()) // if Enemy is above Player, Enemy moves down
     {
-        if ((mvinch(y + 1, x) & A_CHARTEXT) != '*') // check if there is wall below
+        if ((mvinch(y + 1, x) & A_CHARTEXT) != (ACS_CKBOARD & A_CHARTEXT)) // check if there is wall below
         {
             // checking current position
             if ((mvinch(y, x) & A_CHARTEXT) == m.getPlayerC()) // check if on the same position as Enemy is Player
